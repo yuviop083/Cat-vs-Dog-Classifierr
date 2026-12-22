@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Cat vs Dog AI Classifier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span> VisionLab</a>
+      <span class="top-tag"><span class="pulse"></span> AI IMAGE CLASSIFIER</span>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow"><span>✧</span> YOUR IMAGE, CLASSIFIED BY AI</div>
+      <h1>Cat or dog?<br><span>Let AI decide.</span></h1>
+      <p class="intro">Upload a photo and watch your Teachable Machine model identify whether it contains a cat or a dog.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="upload-card">
+        <div class="section-heading">
+          <div><span class="step">01</span><h2>Choose an image</h2></div>
+          <span class="muted">JPG · PNG · WEBP</span>
+        </div>
+        <label class="dropzone" id="dropzone" for="imageInput">
+          <input id="imageInput" type="file" accept="image/*" hidden>
+          <div class="upload-content" id="uploadContent">
+            <div class="upload-icon">↑</div>
+            <strong>Drop an image here</strong>
+            <span>or <em>browse files</em> from your device</span>
+          </div>
+          <img id="preview" alt="Selected image preview" hidden>
+          <span class="change-hint" id="changeHint" hidden>Click to change image</span>
+        </label>
+        <div class="actions">
+          <button id="predictBtn" class="primary-btn" disabled>Classify image <span>↗</span></button>
+          <button id="resetBtn" class="reset-btn" type="button">Reset</button>
+        </div>
+        <p class="privacy-note">⌁ Your image is processed in this browser and is not uploaded to a server.</p>
+      </div>
+
+      <div class="result-card">
+        <div class="section-heading">
+          <div><span class="step">02</span><h2>AI prediction</h2></div>
+          <span class="model-status" id="modelStatus"><span class="status-dot"></span> Loading model</span>
+        </div>
+        <div class="result-empty" id="resultEmpty">
+          <div class="sparkle">✧</div>
+          <strong>Your result will appear here</strong>
+          <span>Choose an image, then click “Classify image”.</span>
+        </div>
+        <div class="result-content" id="resultContent" hidden>
+          <div class="prediction-icon" id="predictionIcon">🐾</div>
+          <span class="result-label">THE MODEL THINKS IT'S A</span>
+          <h3 id="predictionName">Cat</h3>
+          <p id="predictionConfidence" class="confidence-copy">0% confidence</p>
+          <div class="score-list" id="scoreList"></div>
+        </div>
+        <div class="result-foot"><span>POWERED BY</span><strong>Teachable Machine + TensorFlow.js</strong></div>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <div class="how-title"><span class="eyebrow">BEHIND THE SCREEN</span><h2>How it works</h2></div>
+      <div class="steps">
+        <article><span>01</span><h3>Upload</h3><p>Select a cat or dog image from your device.</p></article>
+        <article><span>02</span><h3>Analyze</h3><p>Your trained model analyzes the image in your browser.</p></article>
+        <article><span>03</span><h3>Predict</h3><p>See the predicted class and confidence scores.</p></article>
+      </div>
+    </section>
+    <footer><span>CAT VS DOG CLASSIFIER</span><span>Made with a custom-trained AI model</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
